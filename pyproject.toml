@@ -1,0 +1,22 @@
+[project]
+name = "fuelwatch"
+version = "0.1.0"
+description = "Lakehouse de precios de carburantes de Espana en Databricks (proyecto final DP-750)"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "requests>=2.32", "pyyaml>=6"]
+spark = ["pyspark==4.0.1"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tools", "."]
+markers = ["spark: necesita PySpark y Java 17 (se ejecuta en CI Linux)"]
+addopts = "-m 'not spark'"

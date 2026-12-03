@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+src/fuelwatch/__init__.py
+src/fuelwatch/parsing.py
+src/fuelwatch/quality.py
+src/fuelwatch/transform.py
+src/fuelwatch.egg-info/PKG-INFO
+src/fuelwatch.egg-info/SOURCES.txt
+src/fuelwatch.egg-info/dependency_links.txt
+src/fuelwatch.egg-info/requires.txt
+src/fuelwatch.egg-info/top_level.txt
+tests/test_inject_faults.py
+tests/test_parsing.py
+tests/test_quality.py
+tests/test_transform_spark.py

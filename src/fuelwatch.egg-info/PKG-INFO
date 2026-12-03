@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: fuelwatch
+Version: 0.1.0
+Summary: Lakehouse de precios de carburantes de Espana en Databricks (proyecto final DP-750)
+Requires-Python: >=3.11
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: ruff>=0.6; extra == "dev"
+Requires-Dist: requests>=2.32; extra == "dev"
+Requires-Dist: pyyaml>=6; extra == "dev"
+Provides-Extra: spark
+Requires-Dist: pyspark==4.0.1; extra == "spark"
