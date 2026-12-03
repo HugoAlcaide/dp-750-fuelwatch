@@ -10,3 +10,8 @@ data/inyeccion/
 
 *.egg-info/
 CLAUDE.md
+
+*.egg-info/
+CLAUDE.md
+tools/generar_entregables.py
+tools/generar_presentacion.py
