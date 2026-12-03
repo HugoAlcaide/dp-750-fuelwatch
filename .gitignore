@@ -7,3 +7,6 @@ data/landing/
 data/inyeccion/
 .env
 .databrickscfg
+
+*.egg-info/
+CLAUDE.md

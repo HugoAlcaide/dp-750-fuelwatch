@@ -8,6 +8,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6", "requests>=2.32", "pyyaml>=6"]
 spark = ["pyspark==4.0.1"]
+docs = ["matplotlib>=3.8", "python-pptx>=1.0", "reportlab>=4.0", "pillow>=10"]
 
 [tool.ruff]
 line-length = 120
@@ -20,3 +21,8 @@ select = ["E", "F", "I", "B", "UP"]
 pythonpath = ["src", "tools", "."]
 markers = ["spark: necesita PySpark y Java 17 (se ejecuta en CI Linux)"]
 addopts = "-m 'not spark'"
+
+[tool.ruff.lint.per-file-ignores]
+# Notebooks de Databricks: spark, dbutils y display son globales del runtime; imports tras los widgets;
+# SQL embebido con lineas largas.
+"notebooks/*" = ["F821", "E402", "E501"]

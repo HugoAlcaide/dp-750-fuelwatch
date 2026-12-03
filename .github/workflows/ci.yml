@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-y-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar dependencias
+        run: pip install -e ".[dev]"
+      - name: Ruff
+        run: ruff check .
+      - name: Tests unitarios (sin Spark)
+        run: pytest -m "not spark"
+
+  tests-spark:
+    runs-on: ubuntu-latest
+    needs: lint-y-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Instalar dependencias con PySpark
+        run: pip install -e ".[dev,spark]"
+      - name: Tests de transformaciones con Spark local
+        run: pytest -m spark tests/test_transform_spark.py
